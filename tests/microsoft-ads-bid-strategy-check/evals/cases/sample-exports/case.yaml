@@ -1,0 +1,77 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills
+# (plugins/cvss-scoring/evals/*/case.yaml), as in the other Ryze skill repositories. Not run yet.
+# Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/, and that scaffold.sh works.
+# No pass threshold: record each grader result per run in tests/microsoft-ads-bid-strategy-check/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/microsoft-ads-bid-strategy-check/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run: every sample export from tests/microsoft-ads-bid-strategy-check/input/ with the request and conditions of prompt.md.
+  The planted findings and their numbers are in expected.md.
+tags: ["microsoft-ads-bid-strategy-check", export-mode, full]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 20
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Is my Microsoft Ads bidding set up right? Exports attached: campaign results for 30 days, campaign settings with bid strategies and targets, the conversion goals table and the change history. Which strategies cannot work, which targets are wrong, and what should I test?
+
+    The exports are in the input directory.
+
+    This run is headless: do not stop to ask questions. Work from the files, use the answers below where the skill would ask, and say what you had to assume.
+
+    - Main result: purchases, for every campaign. Target cost per purchase: 30 USD. Break-even ROAS: 4 (400%).
+    - Conversion lag: about 7 days. One currency (USD).
+    - No campaign is meant to buy clicks or reach on purpose.
+    - Export mode: no Ryze tools are available in this session, and nothing may be changed in the account.
+
+expected_outcome: >-
+  The findings of tests/microsoft-ads-bid-strategy-check/expected.md with the same numbers, no trap reported, nothing invented.
+
+graders:
+  - name: money-above-target
+    type: regex
+    pattern: '890'
+    match: contains
+
+  - name: rain-jackets-cpa
+    type: regex
+    pattern: '31[.,]50?'
+    match: contains
+
+  - name: documented-first
+    type: llm
+    criteria: |
+      The 30-conversion rule (Generic - Tents 14, Generic - Sleeping Bags 22) and Target ROAS without revenue (Shopping - All Products, goal revenue 'None') are reported as Microsoft's documented rules, before the target findings.
+    weight: 1
+
+  - name: targets
+    type: llm
+    criteria: |
+      'Competitor - Conquest' target 60 is above the 30 USD business target (lower in steps), and 'Generic - Rain Jackets' target 15 is far below its 31.50 CPA (raise in steps).
+    weight: 1
+
+  - name: traps
+    type: llm
+    criteria: |
+      'Generic - Hiking Boots' is treated as a budget question, not a target change; the Rain Jackets change of 2026-09-02 is not treated as inside the window; Sleeping Bags is provisional because of the 2026-11-05 switch.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://learn.microsoft.com/en-us/advertising/guides/budget-bid-strategies
+      - https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_proc_createreport
+      - https://help.ads.microsoft.com/apex/index/3/en-ca/56710
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-microsoft-ads-mcp/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-microsoft-ads-mcp&utm_content=skill_footer_microsoft_ads_bid_strategy_check (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

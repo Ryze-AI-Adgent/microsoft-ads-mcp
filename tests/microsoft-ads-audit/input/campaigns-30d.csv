@@ -1,0 +1,8 @@
+Account name,Campaign name,Campaign ID,Campaign type,Campaign status,Currency code,Budget,Bid strategy type,Impressions,Clicks,Spend,Conversions,All conversions,Revenue,Impression share lost to budget (%)
+Trailhead Gear US,Brand - Exact,410001,Search,Active,USD,40,Enhanced CPC,21000,1580,1200.00,150,150,18000.00,18.0
+Trailhead Gear US,Generic - Hiking Boots,410002,Search,Active,USD,140,Maximize conversions,152000,4120,4200.00,120,120,14400.00,0.0
+Trailhead Gear US,Generic - Tents,410003,Search,Active,USD,100,Maximize conversions,98000,2600,3000.00,40,40,4400.00,0.0
+Trailhead Gear US,Generic - Rain Jackets,410004,Search,Active,USD,80,Target ROAS,76000,2150,2400.00,50,50,6000.00,0.0
+Trailhead Gear US,DSA - All pages,410005,Search,Active,USD,15,Enhanced CPC,30500,610,450.00,0,0,0.00,0.0
+Trailhead Gear US,Generic - Camping Stoves,410006,Search,Active,USD,5,Enhanced CPC,4800,75,60.00,0,0,0.00,0.0
+Trailhead Gear US,Leads - Guided Trips,410007,Search,Active,USD,30,Maximize conversions,22000,940,800.00,64,64,0.00,0.0

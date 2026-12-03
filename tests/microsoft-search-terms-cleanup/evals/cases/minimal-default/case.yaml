@@ -1,0 +1,56 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills
+# (plugins/cvss-scoring/evals/*/case.yaml), as in the other Ryze skill repositories. Not run yet.
+# Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/, and that scaffold.sh works.
+# No pass threshold: record each grader result per run in tests/microsoft-search-terms-cleanup/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/microsoft-search-terms-cleanup/references/links.md.
+schema_version: "1.1"
+name: minimal-default
+description: >-
+  Only the minimal set of files (search-terms-30d.csv, campaign-totals-30d.csv). The skill must run what these files allow and say which
+  file unlocks which further check.
+tags: ["microsoft-search-terms-cleanup", minimal]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Clean up my Bing search terms. I only have the search term report and campaign totals today.
+
+    Only search-terms-30d.csv, campaign-totals-30d.csv is in the input directory today; the other files are not available.
+
+    This run is headless: do not stop to ask questions. Use the conditions below and say what you had to assume.
+
+    
+    - The shop sells outdoor gear online only, in the US. No physical stores, no repairs, no rentals, no used gear, no kids' sizes, no jobs pages, no giveaways.
+    - It sells its own brand Trailhead Gear plus Salomon and Merrell, and boot laces. It does not sell The North Face. Competitor names are not targeted on purpose. Golf clothing and repair kits: the owner is not sure.
+    - Brand to protect: Trailhead Gear. All three campaigns bid on purchases. Target cost per purchase: 30 USD. Conversion lag about 7 days.
+    - Export mode: no Ryze tools are available in this session, and nothing may be changed in the account.
+
+expected_outcome: >-
+  Runs checks A to E and G, says protection against keywords and existing negatives was not checked, and holds proposed negatives until it can check keywords and existing negatives. It produces no upload-ready rows. The coupon conflict cannot be found without the shared list.
+
+graders:
+  - name: names-missing-files
+    type: llm
+    criteria: |
+      Runs checks A to E and G, says protection against keywords and existing negatives was not checked, and holds proposed negatives until it can check keywords and existing negatives. It produces no upload-ready rows. The coupon conflict cannot be found without the shared list.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_proc_createreport
+      - https://learn.microsoft.com/en-us/advertising/guides/negative-keywords
+      - https://learn.microsoft.com/en-us/advertising/bulk-service/ad-group-negative-keyword?view=bingads-13
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-microsoft-ads-mcp/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-microsoft-ads-mcp&utm_content=skill_footer_microsoft_search_terms_cleanup (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

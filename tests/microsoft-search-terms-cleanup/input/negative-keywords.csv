@@ -1,0 +1,6 @@
+Level,Campaign,Ad group,Negative keyword list,Keyword,Match type
+Campaign,Generic - Hiking Boots,,,used,Phrase
+Ad group,Generic - Hiking Boots,Womens Hiking Boots,,kids,Phrase
+Shared list,,,Global junk,jobs,Phrase
+Shared list,,,Global junk,coupon,Phrase
+Shared list,,,Global junk,free,Phrase

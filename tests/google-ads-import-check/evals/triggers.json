@@ -1,0 +1,75 @@
+{
+  "skill": "google-ads-import-check",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs. A prompt that says files are attached must be run with the files from ../input/.",
+  "runs": 3,
+  "should_trigger": [
+    "I imported my Google Ads campaigns into Microsoft Ads. Check them before launch.",
+    "Move Google Ads to Microsoft: what should I check?",
+    "Compare my imported campaigns in Bing Ads with Google.",
+    "Is my Google Ads import into Microsoft Advertising ready to go live?",
+    "Microsoft Ads import schedule: will it overwrite my budget edits?",
+    "Reconcile my Google to Bing import; exports from both sides attached."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Audit my Microsoft Ads performance for the last 30 days.",
+      "similar_because": "Microsoft Ads",
+      "right_skill": "microsoft-ads-audit"
+    },
+    {
+      "prompt": "Clean up my Bing search terms.",
+      "similar_because": "Bing",
+      "right_skill": "microsoft-search-terms-cleanup"
+    },
+    {
+      "prompt": "Import my Meta Ads campaigns into Microsoft Advertising.",
+      "similar_because": "import into Microsoft",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Export my Google Ads campaigns to a spreadsheet.",
+      "similar_because": "Google Ads export",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Set up Google Ads conversion tracking.",
+      "similar_because": "conversion goals",
+      "right_skill": "none"
+    }
+  ],
+  "holdout": {
+    "written_by": "the builder of this skill in the same session, so it is not independent; replace it with a set written by a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; write a new holdout set before the next round of edits.",
+    "prompts": [
+      {
+        "prompt": "we copied our google search campaigns into bing yesterday. anything broken?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "The Microsoft import says 'completed with errors'. Here is the history and both campaign exports.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Before I run Import from Google Ads, what settings should I pick for a paused pilot?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "My paused Bing campaigns turned on by themselves after a week. Here is the import schedule.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Write a migration plan from Bing to Google Ads.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "How much do Microsoft Ads clicks cost compared to Google?",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Audit my Microsoft Ads search partners.",
+        "expected": "no_trigger (microsoft-ads-audit)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "skill": "microsoft-ads-audit",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs. A prompt that says files are attached must be run with the files from ../input/.",
+  "runs": 3,
+  "should_trigger": [
+    "Audit my Microsoft Ads account.",
+    "Review my Bing Ads spend, exports attached.",
+    "Where am I wasting money on Microsoft Advertising?",
+    "Check my search partners in Bing Ads.",
+    "Can I trust the conversions in my Microsoft Ads account? Here is the goals table and the campaign report.",
+    "My Bing Ads ROAS dropped. Here are the campaign and network exports: what is wrong and where should budget go?"
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Clean up my Bing search terms and suggest negative keywords.",
+      "similar_because": "Bing, wasted spend",
+      "right_skill": "microsoft-search-terms-cleanup"
+    },
+    {
+      "prompt": "I imported my Google Ads campaigns into Microsoft. Are the settings right?",
+      "similar_because": "Microsoft Ads, campaigns",
+      "right_skill": "google-ads-import-check"
+    },
+    {
+      "prompt": "Audit my Google Ads account.",
+      "similar_because": "ads audit",
+      "right_skill": "none in this repository: google-ads-skills in https://github.com/Ryze-AI-Adgent/ryze-ai-agent-google-ads-skills"
+    },
+    {
+      "prompt": "Write new responsive search ads for Bing.",
+      "similar_because": "Bing ads",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "How do I submit my sitemap to Bing Webmaster Tools?",
+      "similar_because": "Bing",
+      "right_skill": "none"
+    }
+  ],
+  "holdout": {
+    "written_by": "the builder of this skill in the same session, so it is not independent; replace it with a set written by a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; write a new holdout set before the next round of edits.",
+    "prompts": [
+      {
+        "prompt": "we spend about 12k a month on bing ads for an outdoor shop. i exported the campaign report for 30 days. what should i cut?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Second opinion on my agency's Microsoft Advertising work, please. Campaign report and conversion goals attached.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Are syndicated search partners eating my Bing budget? Network split attached.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Which Microsoft Ads campaigns deserve more budget?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Set up a new Microsoft Ads campaign for Black Friday.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Explain what UET is.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Find negative keywords in my Bing search term report.",
+        "expected": "no_trigger (microsoft-search-terms-cleanup)"
+      }
+    ]
+  }
+}

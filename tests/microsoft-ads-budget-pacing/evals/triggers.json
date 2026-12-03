@@ -1,0 +1,64 @@
+{
+  "skill": "microsoft-ads-budget-pacing",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs. A prompt that says files are attached must be run with the files from ../input/.",
+  "runs": 3,
+  "should_trigger": [
+    "Will my Bing Ads budget land this month?",
+    "Am I over-spending in Microsoft Ads? Spend by day attached.",
+    "We have a hard cap of 17k on Microsoft Advertising this month. Are we safe?",
+    "Which Microsoft Ads campaigns are limited by budget right now?",
+    "My Bing campaign stopped spending three days ago. Is my monthly budget on track?",
+    "How much should I set my Microsoft Ads daily budgets to for the rest of the month?"
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Audit my whole Microsoft Ads account.",
+      "similar_because": "Microsoft Ads, spend",
+      "right_skill": "microsoft-ads-audit"
+    },
+    {
+      "prompt": "Is Target CPA the right bid strategy for my Bing campaigns?",
+      "similar_because": "Microsoft Ads, campaigns",
+      "right_skill": "microsoft-ads-bid-strategy-check"
+    },
+    {
+      "prompt": "Check pacing on my Google Ads campaigns.",
+      "similar_because": "pacing, budget",
+      "right_skill": "none in this repository"
+    },
+    {
+      "prompt": "Plan next quarter's paid media budget across Google, Meta and Bing.",
+      "similar_because": "budget, Bing",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Did my imported Google campaigns in Microsoft keep their budgets?",
+      "similar_because": "budgets, Microsoft",
+      "right_skill": "google-ads-import-check"
+    }
+  ],
+  "holdout": {
+    "written_by": "the builder of this skill in the same session, so it is not independent; replace it with a set written by a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; write a new holdout set before the next round of edits.",
+    "prompts": [
+      {
+        "prompt": "bing ads month is half over and we've spent 40% of the budget, client wants it all spent. what do i change?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Microsoft Advertising: one campaign spent double its daily budget yesterday. Is that allowed, and will we blow the monthly cap?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Spread 5,000 USD across my Microsoft Ads campaigns for December.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Clean up my Bing search terms.",
+        "expected": "no_trigger (microsoft-search-terms-cleanup)"
+      }
+    ]
+  },
+  "results": []
+}

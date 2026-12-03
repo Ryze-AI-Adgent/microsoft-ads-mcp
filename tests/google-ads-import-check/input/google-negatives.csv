@@ -1,0 +1,7 @@
+Level,Campaign,Ad group,Negative keyword list,Negative keyword,Match type
+Campaign,Search - Backpacks,,,repair,Broad match
+Campaign,Search - Trekking Poles,,,used poles,Broad match
+Campaign,Search - Trekking Poles,,,[ski poles],Exact match
+Ad group,Search - Climbing Shoes,Bouldering Shoes,,"""kids climbing shoes""",Phrase match
+Shared list,,,Jobs and free,free,Broad match
+Shared list,,,Jobs and free,hiring jobs,Broad match

@@ -1,0 +1,5 @@
+Goal name,Goal ID,Goal type,Status,Include in conversions,Scope,UET tag ID,Count,Conversion window (days),Revenue
+Purchase,7001,Event,Recording conversions,Yes,Account,187654321,All,30,Variable
+Contact page view,7002,Destination URL,Recording conversions,Yes,Account,187654321,All,30,None
+Trip enquiry submitted,7003,Event,Unverified,No,Account,187654321,Unique,30,None
+Purchase (imported from Google),7004,Destination URL,No recent conversions,Yes,Account,187654321,All,30,Variable

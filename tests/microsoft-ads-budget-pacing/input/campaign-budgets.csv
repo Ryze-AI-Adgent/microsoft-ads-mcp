@@ -1,0 +1,7 @@
+Campaign name,Campaign ID,Campaign status,Delivery,Budget type,Budget,Shared budget name,Bid strategy type
+Brand - Exact,410001,Active,Eligible,Daily (standard),40,,Enhanced CPC
+Generic - Hiking Boots,410002,Active,Eligible,Daily (standard),200,,Maximize conversions
+Generic - Rain Jackets,410003,Active,Eligible,Daily (standard),150,,Enhanced CPC
+Shopping - All Products,410004,Active,Eligible,Daily (standard),120,,Enhanced CPC
+Competitor - Conquest,410005,Active,Eligible,Daily (standard),80,,Enhanced CPC
+Generic - Tents,410006,Active,Ad group disapproved,Daily (standard),60,,Enhanced CPC

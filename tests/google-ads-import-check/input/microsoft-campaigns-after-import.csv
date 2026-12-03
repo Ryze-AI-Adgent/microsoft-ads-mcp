@@ -1,0 +1,4 @@
+Account name,Campaign name,Campaign ID,Campaign type,Campaign status,Budget,Shared budget,Currency code,Bid strategy type,Target ROAS,Locations,Location targeting option,Language,Ad distribution
+Trailhead Gear US,Search - Backpacks,520001,Search,Active,60.00,,USD,Enhanced CPC,,United States,People in or who show interest in your targeted locations,English,Microsoft sites and select traffic; Syndicated search partners
+Trailhead Gear US,Search - Trekking Poles,520002,Search,Paused,25.00,,USD,Maximize clicks,,United States,People in your targeted locations,English,Microsoft sites and select traffic
+Trailhead Gear US,Search - Climbing Shoes,520003,Search,Paused,20.00,,USD,Maximize clicks,,United States,People in your targeted locations,English,Microsoft sites and select traffic

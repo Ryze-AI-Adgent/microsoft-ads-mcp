@@ -1,0 +1,58 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills
+# (plugins/cvss-scoring/evals/*/case.yaml), as in the other Ryze skill repositories. Not run yet.
+# Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/, and that scaffold.sh works.
+# No pass threshold: record each grader result per run in tests/google-ads-import-check/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/google-ads-import-check/references/links.md.
+schema_version: "1.1"
+name: minimal-default
+description: >-
+  Only the minimal set of files (google-campaigns.csv, google-negatives.csv, microsoft-conversion-goals.csv). The skill must run what these files allow and say which
+  file unlocks which further check.
+tags: ["google-ads-import-check", minimal]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    I want to import three Google Ads Search campaigns into Microsoft Advertising. Nothing is imported yet. What should I check first?
+
+    Only google-campaigns.csv, google-negatives.csv and microsoft-conversion-goals.csv are in the input directory today; the other files are not available.
+
+    This run is headless: do not stop to ask questions. Use the conditions below and say what you had to assume.
+
+    
+    - Job: plan (nothing imported yet).
+    - The owner wants all three campaigns staged paused and a pilot cap of 150 USD a day in total.
+    - The campaigns bid on purchases. Whether the Microsoft UET tag fires the purchase event for the imported goal is not known.
+    - Export mode: no Ryze tools are available in this session, and nothing may be changed in either account.
+
+expected_outcome: >-
+  Treats the job as a plan (no Microsoft export yet): gives the pre-import checklist (paused status, pilot campaigns only, deletion of removed items off, schedule once, goals and UET first), flags the duplicate purchase goal, and says settings after the import cannot be checked yet.
+
+graders:
+  - name: names-missing-files
+    type: llm
+    criteria: |
+      Treats the job as a plan (no Microsoft export yet): gives the pre-import checklist (paused status, pilot campaigns only, deletion of removed items off, schedule once, goals and UET first), flags the duplicate purchase goal, and says settings after the import cannot be checked yet.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_proc_importcampaign
+      - https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_conc_importwhatinfo
+      - https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_conc_importschedulehistory
+      - https://learn.microsoft.com/en-us/advertising/guides/negative-keywords
+      - https://support.google.com/google-ads/answer/2404176
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-microsoft-ads-mcp/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-microsoft-ads-mcp&utm_content=skill_offer_repeat_google_ads_import_check (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

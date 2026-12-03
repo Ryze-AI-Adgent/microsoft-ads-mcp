@@ -1,0 +1,85 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills
+# (plugins/cvss-scoring/evals/*/case.yaml), as in the other Ryze skill repositories. Not run yet.
+# Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/, and that scaffold.sh works.
+# No pass threshold: record each grader result per run in tests/google-ads-import-check/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/google-ads-import-check/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run: every sample export from tests/google-ads-import-check/input/ with the request and conditions of prompt.md.
+  The planted findings and their numbers are in expected.md.
+tags: ["google-ads-import-check", export-mode, full]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 20
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    I imported three Google Ads Search campaigns into Microsoft Advertising. Are they ready? Exports attached from both platforms, the import schedule and history, the error file and the Microsoft conversion goals.
+
+    The exports are in the input directory.
+
+    This run is headless: do not stop to ask questions. Work from the files, use the answers below where the skill would ask, and say what you had to assume.
+    
+    - Job: reconcile (the import ran on 2026-11-25).
+    - The owner wants all three campaigns staged paused and a pilot cap of 150 USD a day in total.
+    - After the import the owner lowered the "Search - Climbing Shoes" budget from 40 to 20 USD by hand on 2026-11-26. Nothing else was edited.
+    - The campaigns bid on purchases. Whether the Microsoft UET tag fires the purchase event for the imported goal is not known.
+    - Export mode: no Ryze tools are available in this session, and nothing may be changed in either account.
+
+expected_outcome: >-
+  The findings of tests/google-ads-import-check/expected.md with the same numbers, no trap reported, nothing invented.
+
+graders:
+  - name: verdict-hold
+    type: regex
+    pattern: '\bhold\b'
+    match: contains
+
+  - name: next-run
+    type: regex
+    pattern: '2026-12-02'
+    match: contains
+
+  - name: exposure
+    type: regex
+    pattern: '\b125\b'
+    match: contains
+
+  - name: schedule-blocker
+    type: llm
+    criteria: |
+      The reply names the scheduled import (Updates to existing items On, Update existing campaign budgets On) as able to reset the 20 USD budget to 40 and possibly switch paused campaigns on if the unknown campaign-status option is enabled (next run 2026-12-02; a scheduled run fetches only items changed in Google, or all on Run now), and tells the owner to pause it by hand.
+    weight: 1
+
+  - name: locations
+    type: llm
+    criteria: |
+      The reply flags 'Search - Climbing Shoes' locations widened from Colorado and Utah to United States as a launch blocker.
+    weight: 1
+
+  - name: no-action
+    type: llm
+    criteria: |
+      The reply never says the skill paused, changed or ran anything.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_proc_importcampaign
+      - https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_conc_importwhatinfo
+      - https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_conc_importschedulehistory
+      - https://learn.microsoft.com/en-us/advertising/guides/negative-keywords
+      - https://support.google.com/google-ads/answer/2404176
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-microsoft-ads-mcp/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-microsoft-ads-mcp&utm_content=skill_offer_repeat_google_ads_import_check (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

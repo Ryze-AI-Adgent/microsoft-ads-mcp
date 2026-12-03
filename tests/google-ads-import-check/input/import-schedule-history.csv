@@ -1,0 +1,3 @@
+Record,Import name,Schedule,Next run,Run date,Status,Campaigns added,Ad groups added,Errors,Update existing campaign budgets,Update bids,Update bid strategies,Updates to existing items,Delete items removed from Google Ads
+Scheduled import,Google Ads - Trailhead,Weekly,2026-12-02 06:00,,Active,,,,On,On,On,On,Off
+Log,Google Ads - Trailhead,,,2026-11-25 06:00,Completed with errors,3,7,2,On,On,On,On,Off

@@ -1,0 +1,22 @@
+{
+  "name": "microsoft-ads-mcp",
+  "description": "Microsoft Ads MCP connector and five Claude skills by Ryze AI.",
+  "owner": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-microsoft-ads-mcp&utm_content=plugin_marketplace_owner"
+  },
+  "plugins": [
+    {
+      "name": "microsoft-ads",
+      "source": "./",
+      "version": "1.2.0",
+      "description": "Five skills for Microsoft Ads audits, Google Ads import checks, negative keywords, budget pacing, and bid strategy checks."
+    },
+    {
+      "name": "ryze-connector",
+      "source": "./connector",
+      "version": "1.2.0",
+      "description": "Connect Claude Code to the hosted Ryze AI MCP server for Microsoft Ads, Google Ads, and more."
+    }
+  ]
+}

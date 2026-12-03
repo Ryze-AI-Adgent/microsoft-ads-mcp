@@ -1,0 +1,4 @@
+Date,Time,Campaign name,Campaign ID,Item,Attribute,Old value,New value,Changed by
+2026-11-05,11:02,Generic - Sleeping Bags,410008,Campaign,Bid strategy type,Enhanced CPC,Target CPA,web user
+2026-11-05,11:02,Generic - Sleeping Bags,410008,Campaign,Target CPA,,30.00,web user
+2026-09-02,15:30,Generic - Rain Jackets,410003,Campaign,Target CPA,25.00,15.00,web user

@@ -1,0 +1,83 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills
+# (plugins/cvss-scoring/evals/*/case.yaml), as in the other Ryze skill repositories. Not run yet.
+# Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/, and that scaffold.sh works.
+# No pass threshold: record each grader result per run in tests/microsoft-ads-audit/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/microsoft-ads-audit/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run: every sample export from tests/microsoft-ads-audit/input/ with the request and conditions of prompt.md.
+  The planted findings and their numbers are in expected.md.
+tags: ["microsoft-ads-audit", export-mode, full]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 20
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Audit my Microsoft Ads account. Exports attached: campaigns for the last 30 days, the same campaigns by network, the conversion goals table and conversions by goal. Where am I losing money, can I trust the conversions, and where could I spend more?
+
+    The exports are in the input directory.
+
+    This run is headless: do not stop to ask questions. Work from the files, use the answers below where the skill would ask, and say what you had to assume.
+    
+    - Main result: purchases. Average order value about 120 USD.
+    - Margins: gross margin 52%; shipping, payment fees and returns together 27% of net revenue.
+    - Conversion lag: about 7 days. Account time zone: US Eastern; one currency (USD).
+    - "Leads - Guided Trips" is meant to collect trip enquiries; no spend is intentional awareness.
+    - Export mode: no Ryze tools are available in this session, and nothing may be changed in the account.
+
+expected_outcome: >-
+  The findings of tests/microsoft-ads-audit/expected.md with the same numbers, no trap reported, nothing invented.
+
+graders:
+  - name: total-3250
+    type: regex
+    pattern: '3[,. ]?250'
+    match: contains
+
+  - name: tents-1900
+    type: regex
+    pattern: '1[,. ]?900'
+    match: contains
+
+  - name: partner-ratio
+    type: regex
+    pattern: '3[.,]89|100(\.00)? .{0,40}25[.,]71'
+    match: contains
+
+  - name: outside-total
+    type: llm
+    criteria: |
+      The 800 USD of 'Leads - Guided Trips' (measurement to check) and the 60 USD of 'Generic - Camping Stoves' (review) are listed outside the 3,250 USD total, and the partner gap in 'Generic - Hiking Boots' is a review item, not added.
+    weight: 1
+
+  - name: goals
+    type: llm
+    criteria: |
+      The reply flags 'Purchase (imported from Google)' as a duplicate included purchase goal, 'Contact page view' as a micro-conversion and 'Trip enquiry submitted' as unverified.
+    weight: 1
+
+  - name: growth
+    type: llm
+    criteria: |
+      Only 'Brand - Exact' gets a raise, as a test of at most 10% (40 to 44 USD a day).
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_proc_createreport
+      - https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_conc_segmentation
+      - https://help.ads.microsoft.com/apex/index/3/en-ca/56710
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-microsoft-ads-mcp/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-microsoft-ads-mcp&utm_content=skill_offer_repeat_microsoft_ads_audit (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

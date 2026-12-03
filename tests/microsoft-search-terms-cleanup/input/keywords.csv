@@ -1,0 +1,10 @@
+Campaign,Ad group,Keyword,Match type,Status
+Brand - Exact,Brand,trailhead gear,Exact,Active
+Brand - Exact,Brand,trailhead gear,Phrase,Active
+Generic - Hiking Boots,Mens Hiking Boots,mens hiking boots,Exact,Active
+Generic - Hiking Boots,Mens Hiking Boots,mens hiking boots,Broad,Active
+Generic - Hiking Boots,Womens Hiking Boots,womens hiking boots,Exact,Active
+Generic - Hiking Boots,Womens Hiking Boots,womens hiking boots,Phrase,Active
+Generic - Hiking Boots,Womens Hiking Boots,womens hiking boots,Broad,Active
+Generic - Rain Jackets,Rain Jackets,rain jacket,Broad,Active
+Generic - Rain Jackets,Rain Jackets,womens rain jacket,Phrase,Active

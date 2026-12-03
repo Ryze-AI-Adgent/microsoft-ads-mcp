@@ -1,0 +1,115 @@
+Date,Account name,Campaign name,Campaign ID,Spend,Clicks,Conversions,Revenue,Impression share lost to budget (%),Impression share lost to rank (%)
+2026-11-01,Trailhead Gear US,Brand - Exact,410001,36.00,60,3,360.00,2.0,6.0
+2026-11-01,Trailhead Gear US,Generic - Hiking Boots,410002,200.00,210,8,960.00,25.0,9.0
+2026-11-01,Trailhead Gear US,Generic - Rain Jackets,410003,97.00,88,4,349.20,18.0,12.0
+2026-11-01,Trailhead Gear US,Shopping - All Products,410004,45.00,70,2,230.00,0.0,58.0
+2026-11-01,Trailhead Gear US,Competitor - Conquest,410005,80.00,52,1,110.00,35.0,20.0
+2026-11-01,Trailhead Gear US,Generic - Tents,410006,55.00,48,2,240.00,3.0,15.0
+2026-11-02,Trailhead Gear US,Brand - Exact,410001,37.50,63,3,390.00,2.0,6.0
+2026-11-02,Trailhead Gear US,Generic - Hiking Boots,410002,203.00,213,8,1020.00,28.0,9.0
+2026-11-02,Trailhead Gear US,Generic - Rain Jackets,410003,98.50,89,4,354.60,21.0,12.0
+2026-11-02,Trailhead Gear US,Shopping - All Products,410004,48.00,73,2,254.00,0.0,58.0
+2026-11-02,Trailhead Gear US,Competitor - Conquest,410005,80.75,55,1,125.00,38.0,20.0
+2026-11-02,Trailhead Gear US,Generic - Tents,410006,58.00,51,2,258.00,3.0,15.0
+2026-11-03,Trailhead Gear US,Brand - Exact,410001,35.00,58,3,340.00,2.0,6.0
+2026-11-03,Trailhead Gear US,Generic - Hiking Boots,410002,199.00,208,8,920.00,23.0,9.0
+2026-11-03,Trailhead Gear US,Generic - Rain Jackets,410003,96.00,87,4,345.60,16.0,12.0
+2026-11-03,Trailhead Gear US,Shopping - All Products,410004,43.00,68,2,214.00,0.0,58.0
+2026-11-03,Trailhead Gear US,Competitor - Conquest,410005,80.50,50,2,100.00,33.0,20.0
+2026-11-03,Trailhead Gear US,Generic - Tents,410006,53.00,46,2,228.00,3.0,15.0
+2026-11-04,Trailhead Gear US,Brand - Exact,410001,36.50,61,3,370.00,2.0,6.0
+2026-11-04,Trailhead Gear US,Generic - Hiking Boots,410002,201.00,211,8,980.00,26.0,9.0
+2026-11-04,Trailhead Gear US,Generic - Rain Jackets,410003,97.50,88,4,351.00,19.0,12.0
+2026-11-04,Trailhead Gear US,Shopping - All Products,410004,46.00,71,2,238.00,0.0,58.0
+2026-11-04,Trailhead Gear US,Competitor - Conquest,410005,80.25,53,1,115.00,36.0,20.0
+2026-11-04,Trailhead Gear US,Generic - Tents,410006,56.00,49,2,246.00,3.0,15.0
+2026-11-05,Trailhead Gear US,Brand - Exact,410001,34.50,57,3,330.00,2.0,6.0
+2026-11-05,Trailhead Gear US,Generic - Hiking Boots,410002,198.50,207,8,900.00,22.0,9.0
+2026-11-05,Trailhead Gear US,Generic - Rain Jackets,410003,95.50,86,4,343.80,15.0,12.0
+2026-11-05,Trailhead Gear US,Shopping - All Products,410004,42.00,67,2,206.00,0.0,58.0
+2026-11-05,Trailhead Gear US,Competitor - Conquest,410005,80.75,49,1,95.00,32.0,20.0
+2026-11-05,Trailhead Gear US,Generic - Tents,410006,52.00,45,2,222.00,3.0,15.0
+2026-11-06,Trailhead Gear US,Brand - Exact,410001,37.00,62,3,380.00,2.0,6.0
+2026-11-06,Trailhead Gear US,Generic - Hiking Boots,410002,202.00,212,8,1000.00,27.0,9.0
+2026-11-06,Trailhead Gear US,Generic - Rain Jackets,410003,98.00,89,4,352.80,20.0,12.0
+2026-11-06,Trailhead Gear US,Shopping - All Products,410004,47.00,72,2,246.00,0.0,58.0
+2026-11-06,Trailhead Gear US,Competitor - Conquest,410005,80.50,54,2,120.00,37.0,20.0
+2026-11-06,Trailhead Gear US,Generic - Tents,410006,57.00,50,2,252.00,3.0,15.0
+2026-11-07,Trailhead Gear US,Brand - Exact,410001,35.50,59,3,350.00,2.0,6.0
+2026-11-07,Trailhead Gear US,Generic - Hiking Boots,410002,199.50,209,8,940.00,24.0,9.0
+2026-11-07,Trailhead Gear US,Generic - Rain Jackets,410003,96.50,87,4,347.40,17.0,12.0
+2026-11-07,Trailhead Gear US,Shopping - All Products,410004,44.00,69,2,222.00,0.0,58.0
+2026-11-07,Trailhead Gear US,Competitor - Conquest,410005,80.25,51,1,105.00,34.0,20.0
+2026-11-07,Trailhead Gear US,Generic - Tents,410006,54.00,47,2,234.00,3.0,15.0
+2026-11-08,Trailhead Gear US,Brand - Exact,410001,38.00,64,3,400.00,2.0,6.0
+2026-11-08,Trailhead Gear US,Generic - Hiking Boots,410002,204.00,214,8,1040.00,29.0,9.0
+2026-11-08,Trailhead Gear US,Generic - Rain Jackets,410003,99.00,89,4,356.40,22.0,12.0
+2026-11-08,Trailhead Gear US,Shopping - All Products,410004,49.00,74,2,262.00,0.0,58.0
+2026-11-08,Trailhead Gear US,Competitor - Conquest,410005,81.00,56,1,130.00,39.0,20.0
+2026-11-08,Trailhead Gear US,Generic - Tents,410006,59.00,52,2,264.00,3.0,15.0
+2026-11-09,Trailhead Gear US,Brand - Exact,410001,34.00,56,3,320.00,2.0,6.0
+2026-11-09,Trailhead Gear US,Generic - Hiking Boots,410002,198.00,206,8,880.00,21.0,9.0
+2026-11-09,Trailhead Gear US,Generic - Rain Jackets,410003,95.00,86,4,342.00,14.0,12.0
+2026-11-09,Trailhead Gear US,Shopping - All Products,410004,41.00,66,2,198.00,0.0,58.0
+2026-11-09,Trailhead Gear US,Competitor - Conquest,410005,81.00,48,2,90.00,31.0,20.0
+2026-11-09,Trailhead Gear US,Generic - Tents,410006,51.00,44,2,216.00,3.0,15.0
+2026-11-10,Trailhead Gear US,Brand - Exact,410001,36.00,60,3,360.00,2.0,6.0
+2026-11-10,Trailhead Gear US,Generic - Hiking Boots,410002,200.00,210,8,960.00,25.0,9.0
+2026-11-10,Trailhead Gear US,Generic - Rain Jackets,410003,146.00,132,4,525.60,4.0,12.0
+2026-11-10,Trailhead Gear US,Shopping - All Products,410004,45.00,70,2,230.00,0.0,58.0
+2026-11-10,Trailhead Gear US,Competitor - Conquest,410005,80.00,52,1,110.00,35.0,20.0
+2026-11-10,Trailhead Gear US,Generic - Tents,410006,55.00,48,2,240.00,3.0,15.0
+2026-11-11,Trailhead Gear US,Brand - Exact,410001,37.00,62,3,380.00,2.0,6.0
+2026-11-11,Trailhead Gear US,Generic - Hiking Boots,410002,202.00,212,8,1000.00,27.0,9.0
+2026-11-11,Trailhead Gear US,Generic - Rain Jackets,410003,148.00,134,4,532.80,4.0,12.0
+2026-11-11,Trailhead Gear US,Shopping - All Products,410004,47.00,72,2,246.00,0.0,58.0
+2026-11-11,Trailhead Gear US,Competitor - Conquest,410005,80.50,54,1,120.00,37.0,20.0
+2026-11-11,Trailhead Gear US,Generic - Tents,410006,57.00,50,2,252.00,3.0,15.0
+2026-11-12,Trailhead Gear US,Brand - Exact,410001,35.00,58,3,340.00,2.0,6.0
+2026-11-12,Trailhead Gear US,Generic - Hiking Boots,410002,199.00,208,8,920.00,23.0,9.0
+2026-11-12,Trailhead Gear US,Generic - Rain Jackets,410003,144.00,130,4,518.40,4.0,12.0
+2026-11-12,Trailhead Gear US,Shopping - All Products,410004,43.00,68,2,214.00,0.0,58.0
+2026-11-12,Trailhead Gear US,Competitor - Conquest,410005,80.50,50,2,100.00,33.0,20.0
+2026-11-12,Trailhead Gear US,Generic - Tents,410006,53.00,46,2,228.00,3.0,15.0
+2026-11-13,Trailhead Gear US,Brand - Exact,410001,37.50,63,3,390.00,2.0,6.0
+2026-11-13,Trailhead Gear US,Generic - Hiking Boots,410002,203.00,213,8,1020.00,28.0,9.0
+2026-11-13,Trailhead Gear US,Generic - Rain Jackets,410003,149.00,135,4,536.40,4.0,12.0
+2026-11-13,Trailhead Gear US,Shopping - All Products,410004,48.00,73,2,254.00,0.0,58.0
+2026-11-13,Trailhead Gear US,Competitor - Conquest,410005,80.75,55,1,125.00,38.0,20.0
+2026-11-13,Trailhead Gear US,Generic - Tents,410006,58.00,51,2,258.00,3.0,15.0
+2026-11-14,Trailhead Gear US,Brand - Exact,410001,35.50,59,3,350.00,2.0,6.0
+2026-11-14,Trailhead Gear US,Generic - Hiking Boots,410002,199.50,209,8,940.00,24.0,9.0
+2026-11-14,Trailhead Gear US,Generic - Rain Jackets,410003,312.00,283,7,1123.20,0.0,12.0
+2026-11-14,Trailhead Gear US,Shopping - All Products,410004,44.00,69,2,222.00,0.0,58.0
+2026-11-14,Trailhead Gear US,Competitor - Conquest,410005,80.25,51,1,105.00,34.0,20.0
+2026-11-14,Trailhead Gear US,Generic - Tents,410006,54.00,47,2,234.00,3.0,15.0
+2026-11-15,Trailhead Gear US,Brand - Exact,410001,36.50,61,3,370.00,2.0,6.0
+2026-11-15,Trailhead Gear US,Generic - Hiking Boots,410002,201.00,211,8,980.00,26.0,9.0
+2026-11-15,Trailhead Gear US,Generic - Rain Jackets,410003,147.00,133,4,529.20,4.0,12.0
+2026-11-15,Trailhead Gear US,Shopping - All Products,410004,46.00,71,2,238.00,0.0,58.0
+2026-11-15,Trailhead Gear US,Competitor - Conquest,410005,80.25,53,2,115.00,36.0,20.0
+2026-11-15,Trailhead Gear US,Generic - Tents,410006,56.00,49,2,246.00,3.0,15.0
+2026-11-16,Trailhead Gear US,Brand - Exact,410001,34.50,57,3,330.00,2.0,6.0
+2026-11-16,Trailhead Gear US,Generic - Hiking Boots,410002,198.50,207,8,900.00,22.0,9.0
+2026-11-16,Trailhead Gear US,Generic - Rain Jackets,410003,143.00,130,4,514.80,4.0,12.0
+2026-11-16,Trailhead Gear US,Shopping - All Products,410004,42.00,67,2,206.00,0.0,58.0
+2026-11-16,Trailhead Gear US,Competitor - Conquest,410005,80.75,49,1,95.00,32.0,20.0
+2026-11-16,Trailhead Gear US,Generic - Tents,410006,52.00,45,2,222.00,3.0,15.0
+2026-11-17,Trailhead Gear US,Brand - Exact,410001,36.00,60,3,360.00,2.0,6.0
+2026-11-17,Trailhead Gear US,Generic - Hiking Boots,410002,200.00,210,8,960.00,25.0,9.0
+2026-11-17,Trailhead Gear US,Generic - Rain Jackets,410003,146.00,132,4,525.60,4.0,12.0
+2026-11-17,Trailhead Gear US,Shopping - All Products,410004,45.00,70,2,230.00,0.0,58.0
+2026-11-17,Trailhead Gear US,Competitor - Conquest,410005,80.00,52,1,110.00,35.0,20.0
+2026-11-17,Trailhead Gear US,Generic - Tents,410006,0.00,0,0,0.00,0.0,0.0
+2026-11-18,Trailhead Gear US,Brand - Exact,410001,37.00,62,3,380.00,2.0,6.0
+2026-11-18,Trailhead Gear US,Generic - Hiking Boots,410002,202.00,212,8,1000.00,27.0,9.0
+2026-11-18,Trailhead Gear US,Generic - Rain Jackets,410003,148.00,134,4,532.80,4.0,12.0
+2026-11-18,Trailhead Gear US,Shopping - All Products,410004,47.00,72,2,246.00,0.0,58.0
+2026-11-18,Trailhead Gear US,Competitor - Conquest,410005,80.50,54,2,120.00,37.0,20.0
+2026-11-18,Trailhead Gear US,Generic - Tents,410006,0.00,0,0,0.00,0.0,0.0
+2026-11-19,Trailhead Gear US,Brand - Exact,410001,35.00,58,3,340.00,2.0,6.0
+2026-11-19,Trailhead Gear US,Generic - Hiking Boots,410002,199.00,208,8,920.00,23.0,9.0
+2026-11-19,Trailhead Gear US,Generic - Rain Jackets,410003,144.00,130,4,518.40,4.0,12.0
+2026-11-19,Trailhead Gear US,Shopping - All Products,410004,43.00,68,2,214.00,0.0,58.0
+2026-11-19,Trailhead Gear US,Competitor - Conquest,410005,80.50,50,1,100.00,33.0,20.0
+2026-11-19,Trailhead Gear US,Generic - Tents,410006,0.00,0,0,0.00,0.0,0.0

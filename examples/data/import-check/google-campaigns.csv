@@ -1,0 +1,4 @@
+Campaign,Campaign ID,Campaign type,Campaign status,Budget,Budget name,Currency code,Bid strategy type,Target ROAS,Networks,Locations,Location options,Languages
+Search - Backpacks,9001,Search,Enabled,60.00,Search - Backpacks,USD,Target ROAS,400%,Google Search,United States,Presence: people in or regularly in your included locations,English
+Search - Trekking Poles,9002,Search,Enabled,25.00,Search - Trekking Poles,USD,Maximize clicks,,Google Search,United States,Presence: people in or regularly in your included locations,English
+Search - Climbing Shoes,9003,Search,Enabled,40.00,Search - Climbing Shoes,USD,Maximize clicks,,Google Search,"Colorado, United States; Utah, United States",Presence: people in or regularly in your included locations,English

@@ -1,0 +1,75 @@
+{
+  "skill": "microsoft-search-terms-cleanup",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs. A prompt that says files are attached must be run with the files from ../input/.",
+  "runs": 3,
+  "should_trigger": [
+    "Clean up my Bing search terms.",
+    "Find negative keywords in my Microsoft Ads search term report.",
+    "Where is my Bing Ads budget wasted on irrelevant searches?",
+    "Which Microsoft Advertising search terms should I exclude? Report attached.",
+    "Check my Bing negative keyword lists for conflicts.",
+    "What is my broad match picking up in Microsoft Ads?"
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Audit my whole Microsoft Ads account.",
+      "similar_because": "Microsoft Ads, wasted spend",
+      "right_skill": "microsoft-ads-audit"
+    },
+    {
+      "prompt": "Clean up my Google Ads search terms.",
+      "similar_because": "search terms, negatives",
+      "right_skill": "none in this repository: search-terms-cleanup in https://github.com/Ryze-AI-Adgent/ryze-ai-agent-google-ads-skills"
+    },
+    {
+      "prompt": "Find new keywords to add to my Bing campaigns.",
+      "similar_because": "Bing keywords",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Did my Google Ads negative lists import correctly into Microsoft?",
+      "similar_because": "negatives, Microsoft",
+      "right_skill": "google-ads-import-check"
+    },
+    {
+      "prompt": "What are people searching for on Bing about hiking?",
+      "similar_because": "Bing searches",
+      "right_skill": "none"
+    }
+  ],
+  "holdout": {
+    "written_by": "the builder of this skill in the same session, so it is not independent; replace it with a set written by a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; write a new holdout set before the next round of edits.",
+    "prompts": [
+      {
+        "prompt": "my bing ads show for 'jobs' and 'near me' searches, we sell online only. search term export attached",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Microsoft Ads: which search queries cost money with no sales last month?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Give me exact negatives as a bulk file for Microsoft Advertising from this search term report.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Is my 'Global junk' negative list blocking anything useful in Bing?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Write ad copy for my Bing hiking boots campaign.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "What is phrase match?",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "My Microsoft Ads conversion goals look wrong.",
+        "expected": "no_trigger (microsoft-ads-audit)"
+      }
+    ]
+  }
+}

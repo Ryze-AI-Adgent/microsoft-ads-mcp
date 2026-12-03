@@ -1,0 +1,9 @@
+Campaign name,Campaign ID,Campaign type,Campaign status,Budget,Bid strategy type,Target CPA,Target ROAS (%),Max CPC,Conversion goals
+Brand - Exact,410001,Search,Active,40,Enhanced CPC,,,,Account default
+Generic - Hiking Boots,410002,Search,Active,70,Target CPA,28.00,,,Account default
+Generic - Rain Jackets,410003,Search,Active,60,Target CPA,15.00,,,Account default
+Generic - Tents,410006,Search,Active,30,Maximize conversions,,,,Account default
+Shopping - All Products,410004,Shopping,Active,80,Target ROAS,,400,,Campaign: Shopping purchase
+Competitor - Conquest,410005,Search,Active,65,Target CPA,60.00,,,Account default
+Generic - Backpacks,410007,Search,Active,40,Maximize clicks,,,1.20,Account default
+Generic - Sleeping Bags,410008,Search,Active,30,Target CPA,30.00,,,Account default

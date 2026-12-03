@@ -1,0 +1,15 @@
+{
+  "name": "ryze-connector",
+  "displayName": "Ryze AI connector",
+  "version": "1.2.0",
+  "description": "Connect Claude Code to the hosted Ryze AI MCP server. Read Microsoft Ads and other connected accounts, and approve supported changes in Claude.",
+  "author": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-microsoft-ads-mcp&utm_content=connector_author"
+  },
+  "homepage": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-microsoft-ads-mcp&utm_content=connector_homepage",
+  "repository": "https://github.com/Ryze-AI-Adgent/ryze-ai-agent-microsoft-ads-mcp",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://www.get-ryze.ai/privacy?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-microsoft-ads-mcp&utm_content=connector_privacy",
+  "supportUrl": "https://help.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-microsoft-ads-mcp&utm_content=connector_support"
+}

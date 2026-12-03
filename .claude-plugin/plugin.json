@@ -1,0 +1,31 @@
+{
+  "name": "microsoft-ads",
+  "displayName": "Microsoft Ads (Bing Ads) Skills by Ryze AI",
+  "version": "1.2.0",
+  "description": "Microsoft Ads and Bing Ads skills for Claude. Audit Search campaigns, check imports, find negative keywords, pace budgets, and review bid strategies. Connect Ryze AI to read live Microsoft Ads data.",
+  "author": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-microsoft-ads-mcp&utm_content=plugin_author"
+  },
+  "homepage": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-microsoft-ads-mcp&utm_content=plugin_homepage",
+  "repository": "https://github.com/Ryze-AI-Adgent/ryze-ai-agent-microsoft-ads-mcp",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "keywords": [
+    "microsoft-ads",
+    "bing-ads",
+    "microsoft-advertising",
+    "microsoft-ads-mcp",
+    "bing-ads-mcp",
+    "claude-skills",
+    "claude-code",
+    "google-ads-import",
+    "negative-keywords",
+    "search-terms",
+    "ads-audit",
+    "budget-pacing",
+    "bid-strategy",
+    "agent-skills",
+    "ryze-ai"
+  ]
+}

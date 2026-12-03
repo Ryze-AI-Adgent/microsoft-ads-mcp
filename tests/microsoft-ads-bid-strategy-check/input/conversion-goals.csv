@@ -1,0 +1,3 @@
+Goal name,Goal ID,Goal type,Status,Include in conversions,Scope,UET tag ID,Count,Conversion window (days),Revenue
+Purchase,7001,Event,Recording conversions,Yes,Account,187654321,All,30,Variable
+Shopping purchase,7005,Event,Recording conversions,Yes,Campaign: Shopping - All Products,187654321,All,30,None

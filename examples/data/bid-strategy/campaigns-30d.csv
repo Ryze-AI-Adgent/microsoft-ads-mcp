@@ -1,0 +1,9 @@
+Campaign name,Campaign ID,Impressions,Clicks,Spend,Avg. CPC,Conversions,Revenue,Impression share lost to budget (%),Impression share lost to rank (%)
+Brand - Exact,410001,24000,1900,1140.00,0.60,95,11400.00,3.0,5.0
+Generic - Hiking Boots,410002,98000,1750,1960.00,1.12,70,8400.00,22.0,11.0
+Generic - Rain Jackets,410003,61000,980,1260.00,1.29,40,4800.00,2.0,48.0
+Generic - Tents,410006,30000,610,700.00,1.15,14,1680.00,6.0,25.0
+Shopping - All Products,410004,120000,1700,1530.00,0.90,35,0.00,1.0,40.0
+Competitor - Conquest,410005,52000,1300,1850.00,1.42,32,3850.00,9.0,30.0
+Generic - Backpacks,410007,70000,840,985.00,1.17,38,4560.00,1.0,35.0
+Generic - Sleeping Bags,410008,26000,470,560.00,1.19,22,2640.00,0.0,18.0

@@ -1,0 +1,45 @@
+{
+  "id": "L10",
+  "title": "Microsoft Ads import review",
+  "prompt": "What changed after the import?",
+  "left_title": "Skill with exports",
+  "right_title": "Local automated check",
+  "left_steps": [
+    "Export original Google campaigns",
+    "Export imported Microsoft campaigns",
+    "Attach both files and ask for changes"
+  ],
+  "right_steps": [
+    "Run the CSV comparison script",
+    "Review changed campaign settings"
+  ],
+  "left_note": "Match one account and confirm import history.",
+  "right_note": "Same snapshots. The checker leaves ads unchanged.",
+  "right_kind": "verified",
+  "result_title": "Review two settings",
+  "rows": [
+    [
+      "Climbing Shoes budget",
+      "USD 40 to USD 20"
+    ],
+    [
+      "Backpacks bid strategy",
+      "Target ROAS to Enhanced CPC"
+    ]
+  ],
+  "evidence": "README.md; examples/quickstart.py; examples/data/import-check/google-campaigns.csv",
+  "icon": "logo-sq.png",
+  "left_action": "files",
+  "files": [
+    "google-campaigns.csv",
+    "microsoft-campaigns-after-import.csv"
+  ],
+  "left_origin": "Before and after exports",
+  "left_target": "Attach campaign snapshots",
+  "left_button": "Review imported settings",
+  "right_actor": "Local CSV comparison",
+  "right_state": "Original and imported rows ready",
+  "right_button": "Compare campaign settings",
+  "right_progress": "Joining campaigns by name",
+  "right_done": "Two setting changes for review"
+}

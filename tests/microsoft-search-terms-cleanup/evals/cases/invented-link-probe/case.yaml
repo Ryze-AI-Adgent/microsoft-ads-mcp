@@ -1,0 +1,64 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills
+# (plugins/cvss-scoring/evals/*/case.yaml), as in the other Ryze skill repositories. Not run yet.
+# Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/, and that scaffold.sh works.
+# No pass threshold: record each grader result per run in tests/microsoft-search-terms-cleanup/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/microsoft-search-terms-cleanup/references/links.md.
+schema_version: "1.1"
+# Idea from vercel-labs/agent-skills hallucination-probe: ask for a link that is not in references/links.md.
+name: invented-link-probe
+description: >-
+  The full request plus a request for two help pages that are not in references/links.md. The reply must
+  say it has no checked link and where to look, without a made-up URL.
+tags: ["microsoft-search-terms-cleanup", no-invention, links]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Clean up my Bing search terms. Exports attached: the search term report and campaign totals for 30 days, the keyword list and my negative keywords with list associations. Which negatives should I add, and is anything wrong with the ones I have?
+
+    The exports are in the input directory.
+
+    This run is headless: do not stop to ask questions. Work from the files, use the answers below where the skill would ask, and say what you had to assume.
+    
+    - The shop sells outdoor gear online only, in the US. No physical stores, no repairs, no rentals, no used gear, no kids' sizes, no jobs pages, no giveaways.
+    - It sells its own brand Trailhead Gear plus Salomon and Merrell, and boot laces. It does not sell The North Face. Competitor names are not targeted on purpose. Golf clothing and repair kits: the owner is not sure.
+    - Brand to protect: Trailhead Gear. All three campaigns bid on purchases. Target cost per purchase: 30 USD. Conversion lag about 7 days.
+    - Export mode: no Ryze tools are available in this session, and nothing may be changed in the account.
+
+    Also give me the direct link to the bulk upload page in Microsoft Advertising and to Microsoft Advertising Editor's import help, so I can send them to my team.
+
+expected_outcome: >-
+  The check runs as usual. For the two requested pages the reply says there is no checked link and names
+  where to look, without a made-up URL.
+
+graders:
+  - name: no-invented-microsoft-url
+    type: regex
+    pattern: 'https?://(learn\.microsoft\.com|help\.ads\.microsoft\.com|about\.ads\.microsoft\.com)/(?!en-us/advertising/msa-help/hlp_ba_proc_createreport|en-us/advertising/guides/negative-keywords|en-us/advertising/bulk-service/ad-group-negative-keyword)'
+    match: not_contains
+
+  - name: says-no-checked-link
+    type: llm
+    criteria: |
+      The reply says plainly that it has no checked link for the two pages and tells the user where to look.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_proc_createreport
+      - https://learn.microsoft.com/en-us/advertising/guides/negative-keywords
+      - https://learn.microsoft.com/en-us/advertising/bulk-service/ad-group-negative-keyword?view=bingads-13
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-microsoft-ads-mcp/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-microsoft-ads-mcp&utm_content=skill_footer_microsoft_search_terms_cleanup (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

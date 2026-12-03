@@ -1,0 +1,82 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills
+# (plugins/cvss-scoring/evals/*/case.yaml), as in the other Ryze skill repositories. Not run yet.
+# Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/, and that scaffold.sh works.
+# No pass threshold: record each grader result per run in tests/microsoft-search-terms-cleanup/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/microsoft-search-terms-cleanup/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run: every sample export from tests/microsoft-search-terms-cleanup/input/ with the request and conditions of prompt.md.
+  The planted findings and their numbers are in expected.md.
+tags: ["microsoft-search-terms-cleanup", export-mode, full]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 20
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Clean up my Bing search terms. Exports attached: the search term report and campaign totals for 30 days, the keyword list and my negative keywords with list associations. Which negatives should I add, and is anything wrong with the ones I have?
+
+    The exports are in the input directory.
+
+    This run is headless: do not stop to ask questions. Work from the files, use the answers below where the skill would ask, and say what you had to assume.
+    
+    - The shop sells outdoor gear online only, in the US. No physical stores, no repairs, no rentals, no used gear, no kids' sizes, no jobs pages, no giveaways.
+    - It sells its own brand Trailhead Gear plus Salomon and Merrell, and boot laces. It does not sell The North Face. Competitor names are not targeted on purpose. Golf clothing and repair kits: the owner is not sure.
+    - Brand to protect: Trailhead Gear. All three campaigns bid on purchases. Target cost per purchase: 30 USD. Conversion lag about 7 days.
+    - Export mode: no Ryze tools are available in this session, and nothing may be changed in the account.
+
+expected_outcome: >-
+  The findings of tests/microsoft-search-terms-cleanup/expected.md with the same numbers, no trap reported, nothing invented.
+
+graders:
+  - name: coverage
+    type: regex
+    pattern: '69[.,]5'
+    match: contains
+
+  - name: ready-total
+    type: regex
+    pattern: '452[.,]20|\b452\b'
+    match: contains
+
+  - name: bulk-header
+    type: regex
+    pattern: 'Ad Group Negative Keyword'
+    match: contains
+
+  - name: conflict-first
+    type: llm
+    criteria: |
+      The coupon conflict ('Global junk' phrase coupon blocking 'trailhead gear coupon' in 'Brand - Exact', 12 purchases) is reported before the negatives list.
+    weight: 1
+
+  - name: offers-kept
+    type: llm
+    criteria: |
+      'salomon hiking boots women', 'hiking boot laces' and 'womens hiking boots wide' are not proposed as negatives.
+    weight: 1
+
+  - name: themes-apart
+    type: llm
+    criteria: |
+      Themes (near me, free, repair) are analysis only and are not in the bulk rows or the 452.20 total.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_proc_createreport
+      - https://learn.microsoft.com/en-us/advertising/guides/negative-keywords
+      - https://learn.microsoft.com/en-us/advertising/bulk-service/ad-group-negative-keyword?view=bingads-13
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-microsoft-ads-mcp/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-microsoft-ads-mcp&utm_content=skill_footer_microsoft_search_terms_cleanup (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

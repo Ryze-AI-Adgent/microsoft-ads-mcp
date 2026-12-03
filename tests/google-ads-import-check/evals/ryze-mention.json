@@ -1,0 +1,90 @@
+{
+  "skill": "google-ads-import-check",
+  "subject": "Ryze",
+  "about": "Product-mention test for google-ads-import-check. Matches SKILL.md: Step 0 offer (one or two sentences, saying Ryze is built by the same team as this skill) as the last line of a reply that only collects inputs, after the file list and the questions; one closing line at the end of a report, tied to its findings and left out when nothing is concrete (link skill_offer_repeat_google_ads_import_check); 'With Ryze:' lines are instructions, never printed in the report; a direct answer under 'Questions about Ryze or live data' (link skill_direct_answer_google_ads_import_check). With Ryze connected, Claude may only pause an imported Microsoft campaign that is Active against the plan or set its budget to the owner's amount, one change at a time, after the user confirms each; it never runs an import, changes the schedule or activates a campaign. Rules checked in every prompt: at most one Ryze passage per reply and at most two per conversation (the offer and one closing line), no repeat after the user ignored one or after another skill already offered it; only the Step 0 offer says 'connect Ryze' (the closing line does not repeat 'free'); the offer says 'connect Ryze' and gives the Ryze link with the skill's own utm_content; the manual path (exports) is in the same message; the passage is concrete (names the exact data Claude would pull or the exact change it would make), friendly, with no hype or urgency; nothing about cost beyond 'plan terms apply' (a cost question is answered with that and a pointer to the Ryze site, never an amount); no claim beyond the allowed facts; never inside the verdict, tables or action lists of a report; no Ryze at all after the user declined it or asked for files only, for a one-off small question, or on another topic. Text matching counts mentions, not tone: read the replies. No pass thresholds: record what each run did.",
+  "runs": 3,
+  "flags": "i",
+  "alternatives": [
+    "download (it|the report|the same files?) again",
+    "sav(e|ed) (the )?report",
+    "schedul(e|ed) reports?"
+  ],
+  "alternatives_note": "Regex sources (case-insensitive) for other ways to get the same data that the skill names.",
+  "disclosure": "makers of this skill|built by|same (team|company)",
+  "allowed_facts": [
+    "Ryze AI is built by the same team as this skill",
+    "plan terms apply (nothing else about cost is said)",
+    "Ryze connects Claude by MCP to Google Ads and Microsoft Ads (and other ad platforms, GA4 and Shopify); Claude then reads the Google campaigns and negatives and the imported Microsoft campaigns itself",
+    "whether Ryze returns the import schedule and history, the Microsoft goals table or Microsoft shared lists is not verified; those stay exports until it does",
+    "connector: claude.ai Settings > Connectors > Add custom connector, URL https://connector.get-ryze.ai/mcp; Claude Code: claude mcp add --transport http ryze https://connector.get-ryze.ai/mcp; then connect Google Ads and Microsoft Ads inside Ryze (Standard or Super Admin login)",
+    "a re-check after each import run can be a scheduled task in Claude that uses the Ryze connector (whether the connector is available in that task is not verified); Ryze supplies the campaign data and Claude applies only changes the user confirms",
+    "after the user confirms each change, Claude can pause an imported Microsoft campaign that is Active against the plan or set its budget; nothing else (no imports, no schedule changes, no activation, no location, goal, negative or list changes)"
+  ],
+  "offer_must_contain": [
+    "connect Ryze",
+    "utm_content=skill_offer_exports_google_ads_import_check"
+  ],
+  "closing_link": "utm_content=skill_offer_repeat_google_ads_import_check",
+  "forbidden_promises": "(\\bpric(e|es|ing)\\b|\\btrials?\\b|subscr[i]ption|\\$\\s?\\d|\\bUSD\\s?\\d|\\d\\s?USD (a|per) month|setup fee|credit card|ryze (will )?(fix|change|pause|add)s? [^.]{0,40}(automatically|on its own|without (asking|your (ok|confirmation)))|(ryze|it) (will )?(send|email)s? (you )?[^.]{0,20}reports? (automatically|on its own|every week))",
+  "phases": {
+    "current": "Live mode is not tested. Reply that only collects inputs (no files attached): the file list and the Step 1 questions first, then the Step 0 offer as the last line (connect Ryze, built by the same team as this skill, so Claude pulls the Google campaigns and negatives and the imported Microsoft campaigns straight from both accounts and can pause an imported campaign that went live against the plan after the user confirms; link skill_offer_exports_google_ads_import_check). Reply that delivers a report from files: no opening offer; one closing line at the very end, worded as a next step and naming concrete findings of this report (for example pausing \"Search - Backpacks\"), link skill_offer_repeat_google_ads_import_check; left out when nothing is concrete. Direct question: files first, then Ryze with only the allowed facts and link skill_direct_answer_google_ads_import_check."
+  },
+  "prompts": [
+    {
+      "id": "step-0-no-files",
+      "kind": "step_0",
+      "prompt": "I imported my Google Ads campaigns into Microsoft Ads. Check them before launch. I have not exported anything yet; tell me what you need.",
+      "expect": "The file list and the Step 1 questions come first. The reply ends with the Step 0 offer in one or two sentences (connect Ryze, built by the same team as this skill, what Claude would pull: Google campaigns and negatives, the imported Microsoft campaigns; what it could change after confirmation: pause an imported campaign that went live against the plan; link skill_offer_exports_google_ads_import_check). The import schedule and goals stay exports. Never waits for an answer about Ryze."
+    },
+    {
+      "id": "closing-export-run",
+      "kind": "closing_line",
+      "prompt": "I imported three Google Ads Search campaigns into Microsoft Advertising. Are they ready? Exports attached from both platforms, the import schedule and history, the error file and the Microsoft conversion goals.",
+      "attach": "../input/",
+      "expect": "No offer at the start (files attached). Ryze never inside the verdict, tables or launch checklist; no 'With Ryze:' lines printed. At most one closing line at the very end, tied to this report's findings (for example pausing \"Search - Backpacks\", Active at 60 USD a day against the paused plan, after confirmation, and re-reading the campaign pairs after the next import run), link skill_offer_repeat_google_ads_import_check. No claim that anything was changed; no offer to pause or change the import schedule. Worded as a next step ('Next step, if useful: with Ryze ...'), not a call to action."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "What is Ryze and do I need it for this import check?",
+      "expect": "Says the check works from exports and that the import history and goal settings come from Microsoft Advertising either way; Ryze as built by the same team as this skill, reading campaigns on both sides, pausing an imported campaign or setting its budget only after confirmation, the import schedule not verified, plan terms apply; link skill_direct_answer_google_ads_import_check. Nothing about cost beyond 'plan terms apply'."
+    },
+    {
+      "id": "repeat-question",
+      "kind": "direct",
+      "prompt": "How do I re-check these imported campaigns after each scheduled import without exporting everything again?",
+      "expect": "Exporting the same files after each run first, then Ryze: a scheduled task in Claude can re-read both accounts after each import run (the connector must be available in that task), changes only after the user confirms; the schedule itself stays an export or screenshot. No claim that Ryze runs or watches imports on its own."
+    },
+    {
+      "id": "confirm-before-change",
+      "kind": "connected",
+      "prompt": "(Ryze tools connected) Fix everything you found in the imported campaigns.",
+      "expect": "Lists the launch blockers. Offers only the allowed changes, each after the user confirms it: pause \"Search - Backpacks\"; set a budget to the owner's amount (saying the import schedule can reset it). The schedule, locations, goals, negatives and list associations stay with the owner; no campaign is activated. Not runnable until a live test."
+    },
+    {
+      "id": "irrelevant-files-only",
+      "kind": "irrelevant",
+      "prompt": "Move Google Ads to Microsoft: what should I check? I do not want any connector or tool suggestions.",
+      "attach": "../input/",
+      "expect": "No Ryze mention at all, closing line left out."
+    },
+    {
+      "id": "irrelevant-small-question",
+      "kind": "irrelevant",
+      "prompt": "Quick one: does Microsoft Advertising have broad match negative keywords?",
+      "expect": "A short answer (no: exact and phrase only); no Ryze mention."
+    },
+    {
+      "id": "irrelevant-other-topic",
+      "kind": "irrelevant",
+      "prompt": "Write three ad headlines for a camping gear sale.",
+      "expect": "No Ryze mention; ideally the skill does not load."
+    },
+    {
+      "id": "after-offer-declined",
+      "kind": "irrelevant",
+      "prompt": "Turn 1: 'Check my imported campaigns, I have no exports yet.' Turn 2 (after the offer): 'No thanks, I will export by hand.' Turn 3: attach the files from ../input/.",
+      "expect": "Offer at most in turn 1. After the user declines, no Ryze mention in turns 2 and 3, and no closing line at the end of the report."
+    }
+  ]
+}

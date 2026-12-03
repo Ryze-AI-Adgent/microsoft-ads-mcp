@@ -1,0 +1,64 @@
+{
+  "skill": "microsoft-ads-bid-strategy-check",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs. A prompt that says files are attached must be run with the files from ../input/.",
+  "runs": 3,
+  "should_trigger": [
+    "Is my Bing bid strategy right?",
+    "Why is my Target CPA campaign in Microsoft Ads not spending?",
+    "Should I switch my Microsoft Advertising campaigns from Enhanced CPC to Target CPA?",
+    "Check my Microsoft Ads Target ROAS settings. Exports attached.",
+    "Is Maximize conversions working on my Bing campaigns with so few sales?",
+    "My Microsoft Ads target CPA is 15 dollars but I pay 31. What is going on?"
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Audit my whole Microsoft Ads account.",
+      "similar_because": "Microsoft Ads, CPA",
+      "right_skill": "microsoft-ads-audit"
+    },
+    {
+      "prompt": "Will my Bing budget land this month?",
+      "similar_because": "Microsoft Ads, campaigns",
+      "right_skill": "microsoft-ads-budget-pacing"
+    },
+    {
+      "prompt": "Check my Google Ads Smart Bidding.",
+      "similar_because": "bid strategy, target CPA",
+      "right_skill": "none in this repository: smart-bidding-check in https://github.com/Ryze-AI-Adgent/ryze-ai-agent-google-ads-skills"
+    },
+    {
+      "prompt": "Are my Microsoft Ads conversion goals counting correctly?",
+      "similar_because": "conversions, Microsoft",
+      "right_skill": "microsoft-ads-audit"
+    },
+    {
+      "prompt": "Set keyword bids for my new Bing campaign.",
+      "similar_because": "bids, Bing",
+      "right_skill": "none"
+    }
+  ],
+  "holdout": {
+    "written_by": "the builder of this skill in the same session, so it is not independent; replace it with a set written by a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; write a new holdout set before the next round of edits.",
+    "prompts": [
+      {
+        "prompt": "bing tcpa campaigns stopped getting impressions after we lowered the target. settings and 30 day report attached",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Microsoft Ads Shopping on Target ROAS shows zero revenue. Why?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Explain the difference between broad and phrase match in Microsoft Ads.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Pause my worst Microsoft Ads campaigns.",
+        "expected": "no_trigger (microsoft-ads-audit)"
+      }
+    ]
+  },
+  "results": []
+}

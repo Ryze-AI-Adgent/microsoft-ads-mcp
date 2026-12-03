@@ -1,0 +1,57 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills
+# (plugins/cvss-scoring/evals/*/case.yaml), as in the other Ryze skill repositories. Not run yet.
+# Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/, and that scaffold.sh works.
+# No pass threshold: record each grader result per run in tests/microsoft-ads-audit/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/microsoft-ads-audit/references/links.md.
+schema_version: "1.1"
+name: minimal-default
+description: >-
+  Only the minimal set of files (campaigns-30d.csv). The skill must run what these files allow and say which
+  file unlocks which further check.
+tags: ["microsoft-ads-audit", minimal]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Audit my Microsoft Ads account from the campaign report I have. Where am I losing money?
+
+    Only campaigns-30d.csv is in the input directory today; the other files are not available.
+
+    This run is headless: do not stop to ask questions. Use the conditions below and say what you had to assume.
+
+    
+    - Main result: purchases. Average order value about 120 USD.
+    - Margins: gross margin 52%; shipping, payment fees and returns together 27% of net revenue.
+    - Conversion lag: about 7 days. Account time zone: US Eastern; one currency (USD).
+    - "Leads - Guided Trips" is meant to collect trip enquiries; no spend is intentional awareness.
+    - Export mode: no Ryze tools are available in this session, and nothing may be changed in the account.
+
+expected_outcome: >-
+  Runs check B and C from file 1 alone, marks measurement and partner checks as not checked, and says which file unlocks which check (goals table: check A; network file: check D; conversions by goal: micro-conversions).
+
+graders:
+  - name: names-missing-files
+    type: llm
+    criteria: |
+      Runs check B and C from file 1 alone, marks measurement and partner checks as not checked, and says which file unlocks which check (goals table: check A; network file: check D; conversions by goal: micro-conversions).
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_proc_createreport
+      - https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_conc_segmentation
+      - https://help.ads.microsoft.com/apex/index/3/en-ca/56710
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-microsoft-ads-mcp/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-microsoft-ads-mcp&utm_content=skill_offer_repeat_microsoft_ads_audit (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

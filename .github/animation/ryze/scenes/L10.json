@@ -1,0 +1,68 @@
+{
+  "id": "L10",
+  "title": "Microsoft Ads import review",
+  "prompt": "What changed after the import?",
+  "left_title": "Skill with exports",
+  "right_title": "Skill + Ryze AI",
+  "left_steps": [
+    "Retrieve google-campaigns.csv",
+    "Retrieve microsoft-campaigns-after-import.csv",
+    "Retrieve google-negatives.csv"
+  ],
+  "right_steps": [
+    "Connect the relevant platform in Ryze",
+    "Supply the import mapping or missing campaign settings",
+    "Ask Claude using the installed skill"
+  ],
+  "left_note": "Match one account and confirm import history.",
+  "right_note": "Illustrative connection flow. Sample data. Some inputs are still supplied separately.",
+  "right_kind": "documented",
+  "result_title": "Review two settings",
+  "rows": [
+    [
+      "Climbing Shoes budget",
+      "USD 40 to USD 20"
+    ],
+    [
+      "Backpacks bid strategy",
+      "Target ROAS to Enhanced CPC"
+    ]
+  ],
+  "evidence": "README.md; examples/quickstart.py; examples/data/import-check/google-campaigns.csv",
+  "icon": "logo-sq.png",
+  "left_action": "files",
+  "files": [
+    "google-campaigns.csv",
+    "microsoft-campaigns-after-import.csv",
+    "google-negatives.csv"
+  ],
+  "left_origin": "Before and after exports",
+  "left_target": "Attach campaign snapshots",
+  "left_button": "Review imported settings",
+  "right_actor": "Ryze AI · Google + Microsoft Ads",
+  "right_state": "Authorized source in sample",
+  "right_button": "Compare campaign settings",
+  "right_progress": "Reading the sample reports…",
+  "right_done": "Connected example; sample data",
+  "right_platform": "Google + Microsoft Ads",
+  "right_connect_button": "Connect ad accounts",
+  "right_manual_input": "Supply the import mapping or missing campaign settings",
+  "right_prompt": "Compare imported campaigns in the connected accounts.",
+  "right_result_title": "Settings to verify after the import",
+  "right_result_rows": [
+    [
+      "Current campaigns",
+      "Connected"
+    ],
+    [
+      "Budget + bidding",
+      "If exposed"
+    ],
+    [
+      "Import mapping",
+      "User input"
+    ]
+  ],
+  "right_evidence": "README.md; connector/README.md",
+  "left_transfer_mode": "exports"
+}
